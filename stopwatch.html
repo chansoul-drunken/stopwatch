@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>킹콩 스탑워치</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Jua&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#e8b84b;
+    --red:#c0392b;
+    --night1:#0a0e27;
+    --night2:#1b1035;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#05040a;
+    font-family:'Jua','Malgun Gothic',sans-serif;
+    color:#fff;
+  }
+  .poster{
+    width:420px;
+    max-width:94vw;
+    background:linear-gradient(180deg,#120a1f,#050308);
+    border:3px solid var(--gold);
+    border-radius:14px;
+    padding:18px 18px 22px;
+    box-shadow:0 0 0 6px #1a1224, 0 25px 70px rgba(0,0,0,0.7);
+    position:relative;
+    overflow:hidden;
+  }
+  h1{
+    text-align:center;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:36px;
+    letter-spacing:4px;
+    margin:0 0 10px;
+    color:var(--gold);
+    text-shadow:0 0 10px rgba(232,184,75,0.6), 2px 2px 0 #4a1010;
+  }
+  h1 span{ color:var(--red); }
+
+  /* ---- scene ---- */
+  .scene{
+    position:relative;
+    height:300px;
+    border-radius:10px;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 78% 18%, #fdf6d8 0 14px, rgba(253,246,216,0.15) 16px 30px, transparent 32px),
+      linear-gradient(180deg,#101a3d 0%, #1b1046 45%, #2a1338 75%, #170a1c 100%);
+    box-shadow:inset 0 0 40px rgba(0,0,0,0.6);
+  }
+  .stars{
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 90px 60px, #fff, transparent),
+      radial-gradient(1px 1px at 140px 20px, #fff, transparent),
+      radial-gradient(1px 1px at 200px 80px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 260px 40px, #fff, transparent),
+      radial-gradient(1px 1px at 320px 100px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 40px 120px, #fff, transparent),
+      radial-gradient(1px 1px at 360px 30px, #fff, transparent);
+    opacity:0.8;
+  }
+  .plane{
+    position:absolute;
+    font-size:14px;
+    opacity:0.85;
+    filter:drop-shadow(0 0 2px #000);
+    animation:fly 9s linear infinite;
+  }
+  .plane.p2{ top:26%; animation-duration:13s; animation-delay:-4s; font-size:12px; opacity:0.6; }
+  .plane.p1{ top:14%; }
+  @keyframes fly{
+    0%{ left:-10%; transform:scaleX(1) rotate(-3deg); }
+    49%{ transform:scaleX(1) rotate(3deg); }
+    50%{ left:105%; transform:scaleX(-1) rotate(3deg); }
+    99%{ transform:scaleX(-1) rotate(-3deg); }
+    100%{ left:-10%; transform:scaleX(1) rotate(-3deg); }
+  }
+
+  .city{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height:60px;
+    background:
+      linear-gradient(#04030a,#04030a) 0 0/18px 40px,
+      linear-gradient(#0b0a18,#0b0a18) 0 0/100% 100%;
+    clip-path:polygon(0% 100%,0% 40%,6% 40%,6% 60%,12% 60%,12% 30%,18% 30%,18% 55%,26% 55%,26% 20%,32% 20%,32% 50%,40% 50%,40% 65%,48% 65%,48% 25%,55% 25%,55% 45%,63% 45%,63% 15%,70% 15%,70% 50%,78% 50%,78% 35%,86% 35%,86% 60%,93% 60%,93% 40%,100% 40%,100% 100%);
+    opacity:0.9;
+  }
+
+  .building{
+    position:absolute;
+    bottom:0; left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    z-index:2;
+  }
+  .tier{
+    background-color:#2b2438;
+    background-image:
+      linear-gradient(rgba(255,214,120,0.55) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,214,120,0.55) 1px, transparent 1px);
+    background-size:10px 12px;
+    border:1px solid #191320;
+    box-shadow:inset 0 0 10px rgba(0,0,0,0.6);
+  }
+  .t-spire{ width:4px; height:34px; background:#1a1420; }
+  .t4{ width:34px; height:34px; }
+  .t3{ width:56px; height:46px; }
+  .t2{ width:82px; height:60px; }
+  .t1{ width:112px; height:78px; border-radius:2px 2px 0 0; }
+
+  .gorilla{
+    position:absolute;
+    left:50%;
+    bottom:5%;
+    font-size:60px;
+    transform:translate(-85%, 50%) scaleX(-1) rotate(18deg);
+    z-index:3;
+    filter:drop-shadow(0 4px 4px rgba(0,0,0,0.6));
+    transition:bottom 0.15s linear;
+  }
+  .gorilla.climbing{ animation:climb 0.5s ease-in-out infinite; }
+  @keyframes climb{
+    0%,100%{ transform:translate(-85%, 50%) scaleX(-1) rotate(10deg); }
+    50%{ transform:translate(-80%, 44%) scaleX(-1) rotate(26deg); }
+  }
+  .gorilla.thump{ animation:thump 0.55s ease-in-out; }
+  @keyframes thump{
+    0%,100%{ transform:translate(-85%, 50%) scaleX(-1) rotate(18deg) scale(1); }
+    20%{ transform:translate(-85%, 50%) scaleX(-1) rotate(18deg) scale(1.35); }
+    35%{ transform:translate(-85%, 50%) scaleX(-1) rotate(18deg) scale(1); }
+    50%{ transform:translate(-85%, 50%) scaleX(-1) rotate(18deg) scale(1.3); }
+    65%{ transform:translate(-85%, 50%) scaleX(-1) rotate(18deg) scale(1); }
+  }
+
+  .scene.shake{ animation:screenshake 0.5s; }
+  @keyframes screenshake{
+    0%,100%{ transform:translate(0,0); }
+    15%{ transform:translate(-6px,3px); }
+    30%{ transform:translate(6px,-4px); }
+    45%{ transform:translate(-5px,-2px); }
+    60%{ transform:translate(5px,3px); }
+    75%{ transform:translate(-3px,2px); }
+    90%{ transform:translate(3px,-2px); }
+  }
+
+  .thumptext{
+    position:absolute;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:22px;
+    color:var(--red);
+    -webkit-text-stroke:1px #ffe9a8;
+    text-shadow:2px 2px 0 #000;
+    z-index:5;
+    pointer-events:none;
+    animation:floatup 1s ease-out forwards;
+  }
+  @keyframes floatup{
+    0%{ opacity:1; transform:translate(-50%,0) scale(0.6) rotate(-6deg); }
+    30%{ transform:translate(-50%,-14px) scale(1.15) rotate(4deg); }
+    100%{ opacity:0; transform:translate(-50%,-60px) scale(1) rotate(-2deg); }
+  }
+
+  /* ---- display ---- */
+  .display{
+    text-align:center;
+    margin:14px 0 12px;
+  }
+  .display .time{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:52px;
+    letter-spacing:2px;
+    color:#fff;
+    text-shadow:0 0 8px rgba(232,184,75,0.5);
+  }
+  .display .ms{ font-size:26px; color:var(--gold); }
+
+  .buttons{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin-bottom:14px;
+  }
+  button{
+    border:none;
+    border-radius:10px;
+    padding:12px 20px;
+    font-family:'Jua',sans-serif;
+    font-size:15px;
+    cursor:pointer;
+    color:#1a1220;
+    background:var(--gold);
+    box-shadow:0 4px 0 #8a6a1f, 0 6px 10px rgba(0,0,0,0.4);
+    transition:transform 0.08s;
+  }
+  button:active{ transform:translateY(3px); box-shadow:0 1px 0 #8a6a1f; }
+  button:disabled{ opacity:0.4; cursor:not-allowed; box-shadow:none; }
+  #startBtn.running{ background:var(--red); color:#fff; box-shadow:0 4px 0 #6e1e14, 0 6px 10px rgba(0,0,0,0.4); }
+  #resetBtn{ background:#444; color:#fff; box-shadow:0 4px 0 #222, 0 6px 10px rgba(0,0,0,0.4); }
+
+  .laps{
+    max-height:140px;
+    overflow-y:auto;
+    border-top:2px dashed rgba(232,184,75,0.3);
+    padding-top:6px;
+  }
+  .laps::-webkit-scrollbar{ width:6px; }
+  .laps::-webkit-scrollbar-thumb{ background:var(--gold); border-radius:3px; }
+  .lap-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:8px 6px;
+    font-size:14px;
+    color:#e5d8b8;
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .lap-item span:first-child{ color:var(--gold); }
+</style>
+</head>
+<body>
+  <div class="poster">
+    <h1>KING <span>KONG</span> STOPWATCH</h1>
+
+    <div class="scene" id="scene">
+      <div class="stars"></div>
+      <div class="plane p1">🛩️</div>
+      <div class="plane p2">🛩️</div>
+      <div class="city"></div>
+      <div class="building">
+        <div class="tier t-spire"></div>
+        <div class="tier t4"></div>
+        <div class="tier t3"></div>
+        <div class="tier t2"></div>
+        <div class="tier t1"></div>
+      </div>
+      <div class="gorilla" id="gorilla">🦍</div>
+    </div>
+
+    <div class="display">
+      <span class="time" id="time">00:00:00</span><span class="ms" id="ms">.00</span>
+    </div>
+
+    <div class="buttons">
+      <button id="startBtn">시작</button>
+      <button id="lapBtn" disabled>쿵쾅! (랩)</button>
+      <button id="resetBtn">리셋</button>
+    </div>
+
+    <div class="laps" id="laps"></div>
+  </div>
+
+<script>
+  let running = false;
+  let startTime = 0;
+  let elapsed = 0;
+  let rafId = null;
+  let lapCount = 0;
+
+  const timeEl = document.getElementById('time');
+  const msEl = document.getElementById('ms');
+  const startBtn = document.getElementById('startBtn');
+  const lapBtn = document.getElementById('lapBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const lapsEl = document.getElementById('laps');
+  const gorilla = document.getElementById('gorilla');
+  const scene = document.getElementById('scene');
+
+  const THUMP_PHRASES = ['쿵쾅쿵쾅!!','두근두근!!','크아앙!!','우렁차게 쿵쿵!!'];
+
+  function format(ms){
+    const totalMs = Math.floor(ms);
+    const hours = Math.floor(totalMs / 3600000);
+    const minutes = Math.floor((totalMs % 3600000) / 60000);
+    const seconds = Math.floor((totalMs % 60000) / 1000);
+    const centis = Math.floor((totalMs % 1000) / 10);
+    const pad = (n) => String(n).padStart(2, '0');
+    return { main: `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`, ms: `.${pad(centis)}` };
+  }
+
+  function climbBottomPercent(ms){
+    const seconds = ms / 1000;
+    const t = seconds / (seconds + 20); // 0 -> 1, slows as it nears the top
+    return 5 + t * 87; // 5% (ground) to 92% (near spire)
+  }
+
+  function render(){
+    const now = running ? elapsed + (performance.now() - startTime) : elapsed;
+    const f = format(now);
+    timeEl.textContent = f.main;
+    msEl.textContent = f.ms;
+    gorilla.style.bottom = climbBottomPercent(now) + '%';
+  }
+
+  function tick(){
+    render();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function spawnThumpText(){
+    const el = document.createElement('div');
+    el.className = 'thumptext';
+    el.textContent = THUMP_PHRASES[Math.floor(Math.random() * THUMP_PHRASES.length)];
+    el.style.left = '50%';
+    el.style.bottom = gorilla.style.bottom || '5%';
+    scene.appendChild(el);
+    setTimeout(() => el.remove(), 1000);
+  }
+
+  function doThump(){
+    gorilla.classList.remove('thump');
+    void gorilla.offsetWidth;
+    gorilla.classList.add('thump');
+    scene.classList.remove('shake');
+    void scene.offsetWidth;
+    scene.classList.add('shake');
+    spawnThumpText();
+  }
+
+  startBtn.addEventListener('click', () => {
+    if (!running){
+      running = true;
+      startTime = performance.now();
+      startBtn.textContent = '정지';
+      startBtn.classList.add('running');
+      lapBtn.disabled = false;
+      gorilla.classList.add('climbing');
+      tick();
+    } else {
+      running = false;
+      elapsed += performance.now() - startTime;
+      startBtn.textContent = '시작';
+      startBtn.classList.remove('running');
+      lapBtn.disabled = true;
+      gorilla.classList.remove('climbing');
+      cancelAnimationFrame(rafId);
+    }
+  });
+
+  lapBtn.addEventListener('click', () => {
+    if (!running) return;
+    lapCount++;
+    const now = elapsed + (performance.now() - startTime);
+    const f = format(now);
+    const item = document.createElement('div');
+    item.className = 'lap-item';
+    item.innerHTML = `<span>🦍 랩 ${lapCount}</span><span>${f.main}${f.ms}</span>`;
+    lapsEl.prepend(item);
+    doThump();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    running = false;
+    elapsed = 0;
+    lapCount = 0;
+    cancelAnimationFrame(rafId);
+    startBtn.textContent = '시작';
+    startBtn.classList.remove('running');
+    lapBtn.disabled = true;
+    gorilla.classList.remove('climbing');
+    lapsEl.innerHTML = '';
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
